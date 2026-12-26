@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — codewip</title>
+  <meta name="description" content="Complete setup, QR pairing, desktop, mobile, security, and troubleshooting documentation for codewip — a companion client on top of herdr-core.">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/landing.css">
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo-link" href="index.html"><img src="assets/icon.svg" alt="" width="24" height="24">codewip</a>
+      <nav aria-label="Main">
+        <a href="index.html#how">How it works</a>
+        <a href="docs.html">Docs</a>
+        <button type="button" class="theme" data-theme-toggle aria-label="Light or dark">◐</button>
+        <a class="button small" href="index.html#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap docs-shell">
+    <!-- Sticky Left Sidebar -->
+    <aside class="docs-aside" aria-label="Documentation sections">
+      <input type="search" id="docsSearch" class="docs-search" placeholder="Filter docs sections…" aria-label="Filter documentation sections">
+
+      <div class="docs-nav-group">
+        <h2 class="docs-nav-title">Getting Started</h2>
+        <ul class="docs-nav-list">
+          <li><a href="#overview" class="active">Overview &amp; herdr-core</a></li>
+          <li><a href="#install">Installation</a></li>
+          <li><a href="#install-windows">Windows &amp; herdr-core</a></li>
+          <li><a href="#install-android">Android APK</a></li>
+          <li><a href="#pairing">QR Code Pairing</a></li>
+        </ul>
+      </div>
+
+      <div class="docs-nav-group">
+        <h2 class="docs-nav-title">Using codewip</h2>
+        <ul class="docs-nav-list">
+          <li><a href="#desktop">Desktop Workspace</a></li>
+          <li><a href="#chat-view">Chat View &amp; Approvals</a></li>
+          <li><a href="#mobile">Android Companion</a></li>
+          <li><a href="#control">One Device in Control</a></li>
+          <li><a href="#files-history">Files, History &amp; Worktrees</a></li>
+          <li><a href="#vps">VPS / Remote Machines</a></li>
+        </ul>
+      </div>
+
+      <div class="docs-nav-group">
+        <h2 class="docs-nav-title">Reference</h2>
+        <ul class="docs-nav-list">
+          <li><a href="#security">Security &amp; Network Rules</a></li>
+          <li><a href="#troubleshooting">Troubleshooting &amp; FAQ</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Documentation Content -->
+    <main class="docs-main">
+      <!-- Overview -->
+      <section class="docs-section" id="overview">
+        <span class="sec-eyebrow">Documentation · <span data-version>v0.5.4</span></span>
+        <h1>Setting up &amp; using codewip</h1>
+        <p>
+          <strong>codewip</strong> is a Windows desktop and Android mobile companion client built on top of
+          <a href="https://github.com/herdrdev/herdr-core" target="_blank" rel="noopener"><strong>herdr-core</strong></a> (<code>hc</code>).
+          It exists to make pairing your phone with your PC on the same local Wi-Fi or wired network as simple as scanning a QR code — without setting up Tailscale, OpenSSH servers, or cloud accounts.
+        </p>
+
+        <div class="callout amber">
+          <b>Credit to herdr:</b> <code>herdr-core</code> owns and runs all of your terminals and coding agents. <code>codewip</code> is a companion client and encrypted local bridge on top of it, sharing <code>hc</code>’s <code>default</code> session so terminals created in <code>herdr</code> or via CLI work seamlessly alongside <code>codewip</code>.
+        </div>
+
+        <h3>What you need</h3>
+        <ul>
+          <li><strong>Windows 10 or 11 (x64)</strong> for the desktop app (macOS and Linux are not supported yet).</li>
+          <li><strong>Android phone (ARM64 / <code>aarch64</code>)</strong> for the mobile app (iOS is not built yet).</li>
+          <li><strong>herdr-core (<code>hc</code>)</strong> — free and open-source (Apache-2.0). If you don’t have it installed yet, codewip offers a one-click <b>Install herdr-core</b> button on first launch.</li>
+          <li><strong>Git</strong> on your PC (optional, needed for Git worktrees and Git history).</li>
+          <li><strong>Coding agents</strong> (such as Claude Code, Codex, or <code>agy</code>) installed separately by you.</li>
+          <li><strong>Same Wi-Fi or wired network</strong> between your PC and phone (not an isolated guest Wi-Fi).</li>
+        </ul>
+      </section>
+
+      <!-- Installation -->
+      <section class="docs-section" id="install">
+        <h2>Installation</h2>
+        <p>
+          Download the latest Windows installer and Android APK from the
+          <a href="https://github.com/rocketpuncher1000/codewip-releases/releases" data-releases-link target="_blank" rel="noopener">GitHub Releases page</a>.
+        </p>
+
+        <h3 id="install-windows">1. Windows desktop &amp; herdr-core</h3>
+        <ol>
+          <li>Run <code>codewip_&lt;version&gt;_x64-setup.exe</code>. Because the installer is not code-signed yet, Windows SmartScreen may show a warning — choose <b>More info → Run anyway</b> if you downloaded it from the official releases repository.</li>
+          <li>Launch <strong>codewip</strong>.</li>
+          <li>If <code>herdr-core</code> (<code>hc</code>) is not installed yet, codewip shows an <b>Install herdr-core</b> screen. Click <b>Install herdr-core</b> to run herdr’s official installer (needs internet once, installs for your user only, no admin required). An existing <code>hc</code> installation is left untouched.</li>
+        </ol>
+
+        <p>Prefer installing <code>herdr-core</code> manually in PowerShell first?</p>
+        <div class="code-block">
+          <code>irm https://releases.herdr.dev/core/install.ps1 | iex</code>
+          <button type="button" class="copy-btn" data-copy="irm https://releases.herdr.dev/core/install.ps1 | iex">Copy</button>
+        </div>
+
+        <h3 id="install-android">2. Android app (APK)</h3>
+        <ol>
+          <li>Transfer or download the signed release APK (<code>aarch64</code>) to your Android phone from <a href="https://github.com/rocketpuncher1000/codewip-releases/releases" data-releases-link target="_blank" rel="noopener">GitHub Releases</a>.</li>
+          <li>Tap the APK to install. If Android prompts you, enable <b>Allow from this source</b> for your browser or file manager.</li>
+          <li>On Xiaomi / MIUI / HyperOS phones installing over ADB, enable <b>Developer options → Install via USB</b> first.</li>
+        </ol>
+      </section>
+
+      <!-- QR Code Pairing -->
+      <section class="docs-section" id="pairing">
+        <h2>Pairing your phone by QR code</h2>
+        <p>
+          You only need to pair once per phone. No Tailscale, no SSH server, and no accounts are needed when both devices are on the same local network.
+        </p>
+
+        <ol>
+          <li>Make sure your Windows PC and Android phone are connected to the <strong>same Wi-Fi or local network</strong> (avoid guest Wi-Fi networks that isolate clients).</li>
+          <li>On the Windows desktop app, click <b>Pair a phone</b> in the top-right header.</li>
+          <li>If Windows Firewall asks for permission, allow <code>codewip</code> for <strong>Private networks only</strong> (leave Public networks unchecked).</li>
+          <li>Open <strong>codewip</strong> on your Android phone and tap <b>Scan QR code</b>, then point your camera at the QR code shown on your PC.</li>
+          <li>Both your PC and phone will display a <strong>6-digit match code</strong> (for example, <code>482 917</code>) derived from the encrypted Noise handshake.</li>
+          <li>Confirm both screens show the exact same number, then click <b>Codes match, allow</b> on your PC.</li>
+        </ol>
+
+        <div class="callout ok">
+          <b>Instant reconnect:</b> Once paired, your phone reconnects automatically whenever codewip is open on your PC (including when minimized to the Windows system tray).
+        </div>
+
+        <h3>Managing paired phones &amp; optional VPN toggle</h3>
+        <p>Click the <b>Phone on / Phone off</b> pill in the desktop top bar to open the <b>Phones</b> dialog:</p>
+        <ul>
+          <li><strong>Turn off / Turn on:</strong> Stops or starts the local bridge listener completely.</li>
+          <li><strong>Revoke:</strong> Deletes a phone’s saved public key and immediately drops any active connection.</li>
+          <li><strong>Only this network (always on by default):</strong> Rejects connections outside your PC’s own physical Wi-Fi or Ethernet subnet (plus Windows Mobile Hotspot range).</li>
+          <li><strong>Also allow my VPN (optional):</strong> Off by default. Turn this on only if you later choose to reach your PC over a personal VPN like Tailscale or WireGuard while away from home.</li>
+        </ul>
+      </section>
+
+      <!-- Desktop Workspace -->
+      <section class="docs-section" id="desktop">
+        <h2>Desktop Workspace</h2>
+        <p>
+          codewip organizes terminals into a four-level hierarchy without changing how <code>herdr-core</code> runs them:
+          <strong>Project</strong> (a folder) → <strong>Session</strong> (the main folder or a Git worktree) → <strong>Tab</strong> (one split layout) → <strong>Pane</strong> (one <code>hc</code> terminal).
+        </p>
+
+        <h3>Keyboard shortcuts</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Shortcut</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="kbd">Ctrl</span> + <span class="kbd">O</span></td>
+              <td>Open a folder (starts a shell in that folder; recent folders appear first)</td>
+            </tr>
+            <tr>
+              <td><span class="kbd">Ctrl</span> + <span class="kbd">B</span></td>
+              <td>Toggle the left project &amp; session sidebar</td>
+            </tr>
+            <tr>
+              <td><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">D</span></td>
+              <td>Split the current pane right</td>
+            </tr>
+            <tr>
+              <td><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">E</span></td>
+              <td>Split the current pane down</td>
+            </tr>
+            <tr>
+              <td><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">Z</span></td>
+              <td>Zoom or unzoom the focused pane</td>
+            </tr>
+            <tr>
+              <td><span class="kbd">Alt</span> + <span class="kbd">←</span> <span class="kbd">→</span> <span class="kbd">↑</span> <span class="kbd">↓</span></td>
+              <td>Move focus between split panes</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <em>Note:</em> While focus is inside a terminal pane, add <span class="kbd">Shift</span> to <span class="kbd">Ctrl</span>+<span class="kbd">O</span> and <span class="kbd">Ctrl</span>+<span class="kbd">B</span> so terminal programs keep their plain keys.
+        </p>
+
+        <h3>Tray, closing folders &amp; Interrupt vs. Stop</h3>
+        <ul>
+          <li><strong>Closing the desktop window</strong> keeps codewip in the Windows system tray so your phone stays connected. Use <b>Quit</b> from the tray menu to stop the bridge; terminals keep running inside <code>herdr-core</code> either way.</li>
+          <li><strong>Closing a tab or pane</strong> hides it without killing the underlying program — click <b>Show closed</b> in the tab bar to bring it back.</li>
+          <li><strong>Closing a folder (<code>×</code>)</strong> removes it from codewip’s sidebar without touching anything on disk. Running terminals can be kept (they reappear when you reopen the folder) or stopped.</li>
+          <li><strong>Interrupt (<code>^C</code>) vs. Stop:</strong> Interrupt sends <code>Ctrl+C</code> so an agent stops its current step while the terminal stays open. <b>Stop</b> ends that terminal process permanently (always asks for confirmation).</li>
+        </ul>
+      </section>
+
+      <!-- Chat View -->
+      <section class="docs-section" id="chat-view">
+        <h2>Chat View &amp; Tappable Approvals</h2>
+        <p>
+          Added in <strong>v0.5</strong>, codewip detects when a pane is running <strong>Claude Code</strong>, <strong>Codex</strong>, or <strong>agy</strong> and reads the agent’s own JSONL conversation file to display a clean, formatted <b>Chat</b> view alongside the raw terminal.
+        </p>
+        <ul>
+          <li><strong>Readable output:</strong> Renders headings, lists, Markdown tables, fenced code blocks, and collapsed one-line tool call summaries — with zero raw HTML or remote images.</li>
+          <li><strong>Tappable choice &amp; approval cards (v0.5.1):</strong> Detects live approval prompts, numbered choices, multiple-choice ticks, and Codex bulleted questions directly from the terminal screen so you can answer with one tap from PC or phone.</li>
+          <li><strong>Working dots:</strong> Shows live working dots while <code>hc</code> reports the agent is actively working and no prompt is open.</li>
+          <li><strong>Instant switch:</strong> Flip any pane between <b>Chat</b> and <b>Terminal</b> (<b>Chat</b> / <b>Live</b> on phone) at any time. Sending a message in Chat types straight into the same underlying terminal.</li>
+          <li><strong>Fallback:</strong> Plain shells, VPS folders, or panes with no readable transcript automatically fall back to <b>Text / Live</b> view instead of guessing.</li>
+        </ul>
+      </section>
+
+      <!-- Android Companion -->
+      <section class="docs-section" id="mobile">
+        <h2>Android Companion</h2>
+        <p>
+          The Android app is designed around glancing at your agents away from your desk and unblocking them in seconds:
+        </p>
+        <ul>
+          <li><strong>Needs-you spotlight:</strong> Sessions waiting for approval or input are promoted to the very top of your phone list with a snippet of the last line.</li>
+          <li><strong>Chat &amp; Live views:</strong> Agents open in Chat view by default so you never have to squint or pan sideways across wide desktop output. Switch to Live view for raw terminal interaction, with fit-to-width viewing and tap-to-place cursor.</li>
+          <li><strong>Multi-line synced input &amp; key row:</strong> Type long prompts comfortably or use the compact swipeable key row (<code>Esc</code>, <code>Tab</code>, <code>Ctrl</code>, arrows, <code>Enter</code>, <code>^C</code>, plus a dedicated keyboard button).</li>
+          <li><strong><code>/</code> Commands button:</strong> Lists built-in agent commands plus custom commands and skills discovered in your project and agent folders.</li>
+          <li><strong>Pings:</strong> Plays a sound and vibrates while the phone app is open when a session enters <code>needs you</code>. (On desktop, Windows sends a native notification even when codewip is in the tray. Note: Codex did not report OSC 7501 status in testing, so it does not ping.)</li>
+        </ul>
+      </section>
+
+      <!-- Control Handoff -->
+      <section class="docs-section" id="control">
+        <h2>One Device in Control (Orca-style)</h2>
+        <p>
+          To stop your phone and PC from fighting over terminal width or typing into the same prompt at once, each pane has <strong>one device in control</strong> at a time:
+        </p>
+        <ol>
+          <li>By default, your phone attaches in <strong>watching</strong> mode (read-only) so your PC terminal stays at its exact desktop size.</li>
+          <li>Tap <b>Use on phone</b> to claim control of that pane. Your phone can now type, tap approval cards, interrupt, stop, and fit the terminal width to your phone screen.</li>
+          <li>On your PC, that pane shows an <b>In use on your phone</b> overlay with a <b>Take back</b> button. Every other pane on your PC stays usable as normal.</li>
+          <li>When you lock your phone, leave the app, disconnect, or click <b>Take back</b> on desktop, control returns cleanly to your PC.</li>
+        </ol>
+      </section>
+
+      <!-- Files, History & Worktrees -->
+      <section class="docs-section" id="files-history">
+        <h2>Files, Git History &amp; Worktrees</h2>
+        <p>Switch between <b>Terminals</b>, <b>Files</b>, and <b>History</b> for any local project session on both PC and phone:</p>
+        <ul>
+          <li><strong>Files editor:</strong> Browse project folders and edit <code>.env</code>, Markdown, and text files up to 1 MB. Includes a <b>Wrap text</b> toggle (v0.5.2), preserves line endings, and refuses to overwrite a file if it changed on disk since you opened it. Paths outside the project are blocked by the bridge.</li>
+          <li><strong>Git History:</strong> Read-only commit list with a lightweight SVG branch graph (loads 100 commits at a time) plus per-file commit diffs. Never mutates your repo.</li>
+          <li><strong>Git Worktrees:</strong> Create sibling worktrees at <code>&lt;project&gt;.worktrees/&lt;branch&gt;</code> directly from desktop or phone. Worktree removal stays desktop-only, refuses if there are uncommitted changes, and never deletes the Git branch.</li>
+        </ul>
+      </section>
+
+      <!-- VPS / Remote Machines -->
+      <section class="docs-section" id="vps">
+        <h2>VPS &amp; Remote Machines</h2>
+        <p>
+          Need to run agents on a remote Linux server? Click <b>Machines (VPS)</b> in the desktop sidebar:
+        </p>
+        <ul>
+          <li>Uses <code>herdr-core</code>’s built-in <code>hc machine</code> list — enter <code>user@host</code>, complete the prompt, and open a remote folder (e.g., <code>~</code> or <code>/srv/app</code>).</li>
+          <li>Requires SSH key login from your Windows PC.</li>
+          <li>Your Android phone <strong>still connects only to your PC by QR</strong> and sees those VPS terminals through your PC (no SSH keys ever needed on your phone).</li>
+          <li><em>Current limit:</em> Remote SSH folders support terminals only (no Files editor, Git History, or Chat transcript view yet).</li>
+        </ul>
+      </section>
+
+      <!-- Security -->
+      <section class="docs-section" id="security">
+        <h2>Security &amp; Network Rules</h2>
+        <p>codewip’s local bridge is intentionally small, inspectable, and conservative:</p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>How codewip protects it</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Transport encryption</strong></td>
+              <td><code>Noise_IK_25519_ChaChaPoly_BLAKE2s</code> via Rust’s <code>snow</code> crate. Desktop ignores connections until the first encrypted post-handshake message to defeat replay attacks.</td>
+            </tr>
+            <tr>
+              <td><strong>QR payload</strong></td>
+              <td><code>codewip://pair?v=1&amp;h=…&amp;p=…&amp;k=&lt;public_key&gt;&amp;c=&lt;one_time_code&gt;&amp;e=&lt;expiry&gt;</code>. Carries <strong>no private key</strong>, expires after 2 minutes, and still requires manual approval on PC.</td>
+            </tr>
+            <tr>
+              <td><strong>Visual verification</strong></td>
+              <td>Both devices derive the same 6-digit Short Authentication String (SAS) from the Noise handshake hash before saving the phone’s public key.</td>
+            </tr>
+            <tr>
+              <td><strong>Key storage</strong></td>
+              <td>Desktop private keys live in Windows Credential Manager; phone keys live in app-private storage.</td>
+            </tr>
+            <tr>
+              <td><strong>Same-network check</strong></td>
+              <td>Enforced at pairing and on every reconnect: connections must originate from the same subnet as one of your PC’s physical Wi-Fi/Ethernet adapters (unless you explicitly enable <b>Also allow my VPN</b>).</td>
+            </tr>
+            <tr>
+              <td><strong>Bridge method filter</strong></td>
+              <td>Allows only terminal &amp; scoped codewip methods (<code>terminal.*</code>, <code>codewip.*</code>). Refuses raw <code>file.*</code>, <code>machine.*</code>, <code>network.*</code>, and <code>server.stop</code>, and enforces single-device control before accepting terminal input.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout amber">
+          <b>Important:</b> The method filter prevents accidental or out-of-scope protocol calls, but it is <strong>not a sandbox</strong> — any phone allowed to type into a shell on your PC can run commands just like your local keyboard. Only pair your own phone, allow Windows Firewall on <b>Private networks only</b>, and revoke lost devices under <b>Phones</b>.
+        </div>
+      </section>
+
+      <!-- Troubleshooting -->
+      <section class="docs-section" id="troubleshooting">
+        <h2>Troubleshooting &amp; FAQ</h2>
+
+        <h3>Phone can’t reach my PC during QR pairing</h3>
+        <ul>
+          <li>Confirm both devices are on the <strong>same Wi-Fi</strong> and not a guest/public Wi-Fi with AP client isolation enabled.</li>
+          <li>Check Windows Defender Firewall: make sure <code>codewip</code> is allowed on <strong>Private</strong> networks (and check that your Wi-Fi profile in Windows Settings is set to <b>Private</b>, not Public).</li>
+          <li>If your PC has a VPN active that alters local routing, try pausing it or enabling <b>Phones → Also allow my VPN</b>.</li>
+        </ul>
+
+        <h3>“herdr-core unreachable” or “herdr-core not installed”</h3>
+        <p>
+          If <code>hc</code> isn’t installed, click <b>Install herdr-core</b> inside codewip or run <code>irm https://releases.herdr.dev/core/install.ps1 | iex</code> in PowerShell, then click <b>Reconnect</b>.
+        </p>
+
+        <h3>What happens after I reboot my PC?</h3>
+        <p>
+          codewip creates terminals with <code>keep</code>, so <code>herdr-core</code> brings them back as fresh shells in their project folders. Phone access requires codewip to be running on your PC (auto-start with Windows is not added yet).
+        </p>
+
+        <h3>Why does Windows warn when running the installer?</h3>
+        <p>
+          The Windows NSIS installer is not EV code-signed yet. Always download releases exclusively from the official
+          <a href="https://github.com/rocketpuncher1000/codewip-releases/releases" data-releases-link target="_blank" rel="noopener">codewip-releases</a> page.
+        </p>
+
+        <h3>Why isn’t the source code public yet?</h3>
+        <p>
+          Public installers, APKs, changelogs, and docs are released openly in <code>codewip-releases</code> while the codebase stays private during rapid early iteration.
+        </p>
+      </section>
+
+      <!-- Changelog -->
+      <section class="docs-section" id="changelog">
+        <h2>Changelog</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Version</th>
+              <th>Highlights</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag amber">v0.5.4</span></td>
+              <td>Chat can switch between an agent and its <b>sub-agents</b> (Claude Code, Codex, agy; read only). Both apps show their version and tell you when a newer one is out. Question cards are yellow.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">v0.5.3</span></td>
+              <td>Web links open in your system browser: <b>Ctrl+click</b> in a PC terminal, a click in Chat, a tap on the phone.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">v0.5.2</span></td>
+              <td>New agent panes open in <b>Chat</b> view immediately; added <b>Wrap text</b> toggle to the file editor.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">v0.5.1</span></td>
+              <td>Tappable question &amp; approval cards in Chat view (Claude Code, Codex, agy) and live working dots while agents run.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">v0.5.0</span></td>
+              <td><b>Chat view</b> for Claude Code, Codex, and agy read directly from agent transcripts — formatted Markdown on both phone and PC with per-pane Terminal / Chat toggle.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">v0.4.1</span></td>
+              <td>Steadier terminal layout, emoji column alignment fixes, and cleaner spacing in the Machines (VPS) dialog.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">v0.4.0</span></td>
+              <td>Machines (VPS) over SSH via <code>hc machine</code>, multi-line synced phone input box, tap-to-place cursor in Live view, and fit-to-width passive viewing.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">v0.3.1</span></td>
+              <td>One-click <b>Install herdr-core</b> when missing, slim mobile header with control chip, memory &amp; data usage meter, Files editor, Git History graph, agent <code>/</code> commands, Orca-style single-device control, and same-network subnet enforcement.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="wrap">
+    <span>Built on <a href="https://github.com/herdrdev/herdr-core" target="_blank" rel="noopener">herdr-core</a> by the <a href="https://herdr.dev" target="_blank" rel="noopener">herdr</a> team (Apache-2.0).</span>
+    <span><a href="docs.html">Docs</a> · <a href="https://github.com/rocketpuncher1000/codewip-releases/releases" target="_blank" rel="noopener">Releases</a></span>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

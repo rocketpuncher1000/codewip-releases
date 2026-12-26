@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>codewip — Answer your coding agents from your phone</title>
+  <meta name="description" content="Your coding agent stops to ask. Answer it from your phone: scan one QR code on the same Wi-Fi. No account, no VPN, no SSH setup. For Windows and Android.">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/landing.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo-link" href="index.html"><img src="assets/icon.svg" alt="" width="24" height="24">codewip</a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="docs.html">Docs</a>
+        <button type="button" class="theme" data-theme-toggle aria-label="Light or dark">◐</button>
+        <a class="button small" href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Attention -->
+    <section class="hero wrap">
+      <div class="rise">
+        <p class="eyebrow">For Claude Code, Codex and agy · Windows + Android</p>
+        <h1>Your agent stopped to ask.<br><em>Answer from the couch.</em></h1>
+        <p class="lead">codewip puts your PC's coding agents on your phone. Scan one QR code on your Wi-Fi, then read along and approve with a tap.</p>
+        <div class="actions">
+          <a class="button" href="#download" data-dl="windows">Download for Windows</a>
+          <a class="button ghost" href="#download" data-dl="android">Get the Android app</a>
+        </div>
+        <ul class="ticks">
+          <li>No account</li>
+          <li>No cloud relay</li>
+          <li>No VPN or SSH setup</li>
+        </ul>
+      </div>
+
+      <div class="stage rise" id="stage">
+        <div class="shadow" aria-hidden="true"></div>
+        <div class="float">
+          <div class="pivot" id="pivot">
+            <i class="edge right" aria-hidden="true"></i><i class="edge left" aria-hidden="true"></i>
+            <i class="edge top" aria-hidden="true"></i><i class="edge bottom" aria-hidden="true"></i>
+            <i class="key power" aria-hidden="true"></i><i class="key volume" aria-hidden="true"></i>
+            <div class="back" aria-hidden="true">
+              <div class="cameras"><b></b><b></b><s></s></div>
+              <div class="mark"><img src="assets/icon.svg" alt="" width="44" height="44">codewip</div>
+              <span></span>
+            </div>
+            <div class="front">
+              <div class="screen" aria-label="Demo: answering an agent from the phone">
+                <div class="os" aria-hidden="true"><span>9:41</span><i></i><span>Wi-Fi</span></div>
+                <div class="screen-head"><b>Claude</b><span class="pill" id="demo-state">needs you</span></div>
+                <div class="talk">
+                  <p class="bubble you pop">Ship the fix when tests pass.</p>
+                  <p class="bubble pop">All tests pass. Ready to push to <code>main</code>.</p>
+                  <div id="demo-ask" class="ask pop">
+                    <p>Run <code>git push origin main</code>?</p>
+                    <button type="button" data-demo>1. Yes</button>
+                    <button type="button" data-demo>2. Yes, don't ask again</button>
+                    <button type="button" data-demo>3. No</button>
+                  </div>
+                  <div id="demo-after" hidden>
+                    <div class="dots" id="demo-dots" aria-label="Working"><i></i><i></i><i></i></div>
+                    <p class="bubble pop" id="demo-reply" hidden></p>
+                    <button type="button" class="again" id="demo-again" hidden>Show the question again</button>
+                  </div>
+                </div>
+                <p class="try">Tap an answer · drag the phone to turn it</p>
+                <div class="glare" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="flip" id="flip">↻ Turn around</button>
+      </div>
+    </section>
+
+    <!-- Interest -->
+    <section id="how" class="band">
+      <div class="wrap reveal">
+        <h2>Set up once, in three steps</h2>
+
+        <div class="link" id="link" data-phase="0" aria-hidden="true">
+          <figure class="pc">
+            <div class="monitor">
+              <div class="view v-run"><span>$ claude</span><span>● Running tests…</span><span class="ok">✓ 24 passed</span></div>
+              <div class="view v-qr"><div class="qr" id="qr"></div></div>
+              <div class="view v-code"><b>482 917</b><em>Allow</em></div>
+              <div class="view v-live"><span>Allow git push?</span><span class="ok reply">✓ Yes — from your phone</span></div>
+            </div>
+            <div class="foot"></div>
+            <figcaption>Your PC</figcaption>
+          </figure>
+
+          <div class="wire">
+            <span class="track"></span>
+            <i class="packet ask-out"></i><i class="packet ask-out late"></i><i class="packet reply-in"></i>
+            <span class="lock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            <small id="wire-label">not paired yet</small>
+          </div>
+
+          <figure class="mini">
+            <div class="handset">
+              <div class="view v-run"><span class="muted">codewip</span></div>
+              <div class="view v-qr"><div class="reticle"><i></i></div></div>
+              <div class="view v-code"><b>482 917</b></div>
+              <div class="view v-live"><span class="note">needs you</span><em>Yes</em></div>
+            </div>
+            <figcaption>Your phone</figcaption>
+          </figure>
+        </div>
+
+        <ol class="steps">
+          <li class="on"><button type="button" data-step="0"><b>Install on your PC</b><span>Open your project and start your agent as usual.</span></button></li>
+          <li><button type="button" data-step="1"><b>Scan the QR code</b><span>Choose <em>Pair a phone</em>, scan, and check that six digits match.</span></button></li>
+          <li><button type="button" data-step="3"><b>Step away</b><span>With the app open, your phone buzzes when the agent needs you. Tap your answer.</span></button></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Desire -->
+    <section class="wrap reveal">
+      <h2>More than a remote screen</h2>
+      <div class="cards">
+        <article><h3>Reads like a chat</h3><p>Agent replies as clean text with tables and code, not a tiny terminal to pinch and scroll.</p></article>
+        <article><h3>Answer in one tap</h3><p>Approvals and multiple-choice questions show up as buttons.</p></article>
+        <article><h3>Take over when you want</h3><p>Watch quietly, or tap <em>Use on phone</em> to type. Only one device controls a pane at a time.</p></article>
+      </div>
+      <p class="also">Also included: file viewing and editing, git history, worktrees, split panes, notifications, and your VPS folders through your PC.</p>
+    </section>
+
+    <!-- Objections -->
+    <section class="band">
+      <div class="wrap narrow reveal">
+        <h2>Before you install</h2>
+        <details><summary>Is it safe?</summary><p>Phone access is off until you pair, the connection is encrypted, and by default it only accepts your own network. A paired phone can type into your shell, so treat it like your keyboard. You can revoke it at any time. The apps contact GitHub to see whether a newer version is out.</p></details>
+        <details><summary>What do I need?</summary><p>Windows 10 or 11 (x64), an ARM64 Android phone, and both on the same Wi-Fi. codewip runs on <a href="https://github.com/herdrdev/herdr-core" target="_blank" rel="noopener">herdr-core</a> and offers to install it if it is missing.</p></details>
+        <details><summary>Why does Windows warn me about the installer?</summary><p>It is not code-signed yet, so SmartScreen may warn you before it runs.</p></details>
+        <details><summary>Is there an iPhone or Mac version?</summary><p>Not yet.</p></details>
+        <details><summary>Is the source code available?</summary><p>Not for now. Installers, release notes and docs are published here.</p></details>
+      </div>
+    </section>
+
+    <!-- Action -->
+    <section id="download" class="download wrap reveal">
+      <h2>Stop walking back to your desk</h2>
+      <p class="lead">Install both, pair once. Version <span data-version>0.5.4</span>.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/rocketpuncher1000/codewip-releases/releases/latest" data-dl="windows">Download for Windows</a>
+        <a class="button ghost" href="https://github.com/rocketpuncher1000/codewip-releases/releases/latest" data-dl="android">Download the Android APK</a>
+      </div>
+      <p class="fine"><a href="docs.html#install">Installation guide</a> · <a href="docs.html#changelog">What's new</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Built on <a href="https://github.com/herdrdev/herdr-core" target="_blank" rel="noopener">herdr-core</a> by the <a href="https://herdr.dev" target="_blank" rel="noopener">herdr</a> team (Apache-2.0).</span>
+    <span><a href="docs.html">Docs</a> · <a href="https://github.com/rocketpuncher1000/codewip-releases/releases" target="_blank" rel="noopener">Releases</a></span>
+  </footer>
+
+  <script src="assets/landing.js"></script>
+</body>
+</html>
