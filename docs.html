@@ -57,6 +57,7 @@
         <h2 class="docs-nav-title">Reference</h2>
         <ul class="docs-nav-list">
           <li><a href="#security">Security &amp; Network Rules</a></li>
+          <li><a href="#uninstall">Uninstalling codewip</a></li>
           <li><a href="#troubleshooting">Troubleshooting &amp; FAQ</a></li>
           <li><a href="#changelog">Changelog</a></li>
         </ul>
@@ -67,7 +68,7 @@
     <main class="docs-main">
       <!-- Overview -->
       <section class="docs-section" id="overview">
-        <span class="sec-eyebrow">Documentation · <span data-version>v0.5.7</span></span>
+        <span class="sec-eyebrow">Documentation · <span data-version>v0.5.8</span></span>
         <h1>Setting up &amp; using codewip</h1>
         <p>
           <strong>codewip</strong> is a Windows desktop and Android mobile companion client built on top of
@@ -145,7 +146,7 @@
           <li><strong>Turn off / Turn on:</strong> Stops or starts the local bridge listener completely.</li>
           <li><strong>Revoke:</strong> Deletes a phone’s saved public key and immediately drops any active connection.</li>
           <li><strong>Only this network (always on by default):</strong> Rejects connections outside your PC’s own physical Wi-Fi or Ethernet subnet (plus Windows Mobile Hotspot range).</li>
-          <li><strong>Also allow my VPN (optional):</strong> Off by default. Turn this on only if you later choose to reach your PC over a personal VPN like Tailscale or WireGuard while away from home.</li>
+          <li><strong>Also allow my VPN (optional):</strong> Off by default. To reach your PC away from home, install Tailscale on both devices, turn this on, and connect once on your home network so the phone learns the new address. The phone shows <b>Home</b> or <b>VPN</b>.</li>
         </ul>
       </section>
 
@@ -256,7 +257,8 @@
         <ul>
           <li><strong>Files editor:</strong> Browse project folders and edit <code>.env</code>, Markdown, and text files up to 1 MB. Includes a <b>Wrap text</b> toggle (v0.5.2), preserves line endings, and refuses to overwrite a file if it changed on disk since you opened it. Paths outside the project are blocked by the bridge.</li>
           <li><strong>Git History:</strong> Read-only commit list with a lightweight SVG branch graph (loads 100 commits at a time) plus per-file commit diffs. Never mutates your repo.</li>
-          <li><strong>Git Worktrees:</strong> Create sibling worktrees at <code>&lt;project&gt;.worktrees/&lt;branch&gt;</code> directly from desktop or phone. Worktree removal stays desktop-only, refuses if there are uncommitted changes, and never deletes the Git branch.</li>
+          <li><strong>Git Worktrees:</strong> The <b>Worktrees</b> screen on desktop and phone opens, creates and removes worktrees at <code>&lt;project&gt;.worktrees/&lt;branch&gt;</code>. Removal is refused with uncommitted changes and never deletes the branch, but it does delete files git ignores, such as <code>.env</code>.</li>
+          <li><strong>Folders from the phone:</strong> <b>Open folder</b> lists recent folders or browses your PC.</li>
         </ul>
       </section>
 
@@ -318,6 +320,27 @@
         </div>
       </section>
 
+      <!-- Uninstalling -->
+      <section class="docs-section" id="uninstall">
+        <h2>Uninstalling codewip</h2>
+        <p>
+          Both the Windows desktop app and Android app include a built-in uninstaller that cleans up codewip’s own saved data and pairing keys while leaving your project folders, running terminals, and <code>herdr-core</code> untouched.
+        </p>
+
+        <h3>Windows desktop</h3>
+        <ul>
+          <li><strong>From inside codewip:</strong> Click <b>Uninstall</b> in the bottom status bar, or right-click the system tray icon and choose <b>Uninstall codewip…</b>. codewip closes and opens the Windows uninstaller. If you left <b>Remove saved settings &amp; paired phone keys</b> checked, its <b>Delete app data</b> box is already ticked. Nothing is removed until you confirm there.</li>
+          <li><strong>From Windows Settings:</strong> Open <b>Settings → Apps → Installed apps → codewip → Uninstall</b>. Saved data and the Credential Manager key are removed only if you tick <b>Delete app data</b>. Updates keep them.</li>
+          <li><strong>What stays untouched:</strong> Your project folders on disk, running terminals, and <code>herdr-core</code> (<code>hc</code>) are never removed automatically.</li>
+        </ul>
+
+        <h3>Android phone</h3>
+        <ul>
+          <li><strong>From inside the app:</strong> Open <b>Settings → Danger zone → Uninstall codewip</b>. This opens Android’s uninstall prompt. If you confirm, the app and its saved pairing are removed; if you cancel, you stay paired.</li>
+          <li><strong>Also revoke on PC:</strong> To block the removed phone completely on your PC, open <b>Phones</b> in codewip desktop and click <b>Revoke</b>.</li>
+        </ul>
+      </section>
+
       <!-- Troubleshooting -->
       <section class="docs-section" id="troubleshooting">
         <h2>Troubleshooting &amp; FAQ</h2>
@@ -363,7 +386,11 @@
           </thead>
           <tbody>
             <tr>
-              <td><span class="tag amber">v0.5.7</span></td>
+              <td><span class="tag amber">v0.5.8</span></td>
+              <td>The phone opens folders and manages worktrees, and keeps up with your PC’s addresses. Sent chat messages appear at once, the home screen pulls to refresh, and terminal scrolling is smoother. Both apps can uninstall themselves.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">v0.5.7</span></td>
               <td><b>New</b> opens another session in the same folder, and the sidebar lists sessions flat. The new-tab button can start Claude, Codex or agy. Pane zoom is removed. Sub-agent reports stay out of the main chat.</td>
             </tr>
             <tr>
