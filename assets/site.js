@@ -10,7 +10,7 @@
 
   const CONFIG = {
     repo: 'rocketpuncher1000/codewip-releases',
-    fallbackVersion: '0.5.6',
+    fallbackVersion: '0.5.7',
     releasesUrl: 'https://github.com/rocketpuncher1000/codewip-releases/releases',
     latestReleaseUrl: 'https://github.com/rocketpuncher1000/codewip-releases/releases/latest',
   };

@@ -67,7 +67,7 @@
     <main class="docs-main">
       <!-- Overview -->
       <section class="docs-section" id="overview">
-        <span class="sec-eyebrow">Documentation · <span data-version>v0.5.6</span></span>
+        <span class="sec-eyebrow">Documentation · <span data-version>v0.5.7</span></span>
         <h1>Setting up &amp; using codewip</h1>
         <p>
           <strong>codewip</strong> is a Windows desktop and Android mobile companion client built on top of
@@ -154,7 +154,7 @@
         <h2>Desktop Workspace</h2>
         <p>
           codewip organizes terminals into a four-level hierarchy without changing how <code>herdr-core</code> runs them:
-          <strong>Project</strong> (a folder) → <strong>Session</strong> (the main folder or a Git worktree) → <strong>Tab</strong> (one split layout) → <strong>Pane</strong> (one <code>hc</code> terminal).
+          <strong>Session</strong> (a folder, a Git worktree, or another one made with <b>New</b>) → <strong>Tab</strong> (one split layout) → <strong>Pane</strong> (one <code>hc</code> terminal).
         </p>
 
         <h3>Keyboard shortcuts</h3>
@@ -167,12 +167,16 @@
           </thead>
           <tbody>
             <tr>
+              <td><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">N</span></td>
+              <td><b>New</b>: another session with an empty shell in the current folder. Double-click a session to rename it.</td>
+            </tr>
+            <tr>
               <td><span class="kbd">Ctrl</span> + <span class="kbd">O</span></td>
               <td>Open a folder (starts a shell in that folder; recent folders appear first)</td>
             </tr>
             <tr>
               <td><span class="kbd">Ctrl</span> + <span class="kbd">B</span></td>
-              <td>Toggle the left project &amp; session sidebar</td>
+              <td>Toggle the left session sidebar</td>
             </tr>
             <tr>
               <td><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">D</span></td>
@@ -181,10 +185,6 @@
             <tr>
               <td><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">E</span></td>
               <td>Split the current pane down</td>
-            </tr>
-            <tr>
-              <td><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">Z</span></td>
-              <td>Zoom or unzoom the focused pane</td>
             </tr>
             <tr>
               <td><span class="kbd">Alt</span> + <span class="kbd">←</span> <span class="kbd">→</span> <span class="kbd">↑</span> <span class="kbd">↓</span></td>
@@ -363,7 +363,11 @@
           </thead>
           <tbody>
             <tr>
-              <td><span class="tag amber">v0.5.6</span></td>
+              <td><span class="tag amber">v0.5.7</span></td>
+              <td><b>New</b> opens another session in the same folder, and the sidebar lists sessions flat. The new-tab button can start Claude, Codex or agy. Pane zoom is removed. Sub-agent reports stay out of the main chat.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">v0.5.6</span></td>
               <td>Files, issues, commits and branches in a terminal are links (<b>Ctrl+click</b> on the PC, tap on the phone). Chat shows when you sent each message. Panes no longer jump when the sidebar or a divider moves. The phone shows a dismissible notice for a newer release.</td>
             </tr>
             <tr>
